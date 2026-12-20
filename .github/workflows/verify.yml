@@ -1,0 +1,25 @@
+name: Verify emotion detector
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['server.py', 'EmotionDetection/**', 'test_emotion_detection.py', '.github/workflows/verify.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - name: Unit tests
+        run: python -m unittest -v test_emotion_detection
+      - name: Static analysis
+        run: python -m pylint server.py
+      - name: Package and service checks
+        if: always()
+        run: |
+          python -c "from EmotionDetection import emotion_detector; print(emotion_detector('I love this new technology.')); print(emotion_detector('I think I am having fun')); print(emotion_detector('I hate working long hours'))"
