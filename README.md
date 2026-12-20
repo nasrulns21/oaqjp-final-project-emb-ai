@@ -1,4 +1,4 @@
-# Emotion Detector
+# Final project: Emotion Detector
 
 Flask application using the IBM Skills Network Watson NLP emotion service.
 Based on the IBM Skills Network final project template.
