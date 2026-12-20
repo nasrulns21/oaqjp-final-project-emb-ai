@@ -28,7 +28,8 @@ def home():
     statement = request.form.get("statement", "")
     result = None
     if request.method == "POST":
-        result = emotion_detector(statement)
+        result = (emotion_detector(statement) if statement.strip()
+                  else "Invalid text! Please try again!")
     return render_template_string(PAGE, statement=statement, result=result)
 
 
@@ -37,7 +38,7 @@ def detect():
     """Provide a text-based endpoint for testing."""
     statement = request.args.get("textToAnalyze", "")
     if not statement.strip():
-        return "Please enter a non-empty statement.", 400
+        return "Invalid text! Please try again!", 400
     return emotion_detector(statement), 200
 
 
